@@ -89,9 +89,11 @@ optimizer.setState(
 )
 ```
 If you set a learningRateSchedule, the new policy will take over the settings of learning rates. In this case, `learningRate` and `learningRateDecay` may not be part of the actual learning rate calculation or may be interpreted differently (though in many policy implementations `learningRate` is still interpreted as initial learning rate, while `learningRateDecay` is rarely used). Each policy has a different way of calculating the actual learning rate. You need to refer to the API docs of each learningRateSchedule ([code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala)) and see how actual learning rate is calculated. Supported learning rate schedules are as below. 
+   * `SGD.Default`
    * `SGD.EpochSchedule`
    * `SGD.EpochStep`
    * `SGD.EpochDecay`
+   * `SGD.MultiStep`
    * `SGD.Poly`
    * `SGD.Step`
    
